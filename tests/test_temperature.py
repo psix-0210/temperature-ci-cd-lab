@@ -25,3 +25,12 @@ class CommandLineTests(unittest.TestCase):
             encoding="utf-8",
         )
         self.assertEqual(result.stdout.strip(), "77 °F")
+
+    def test_reverse_cli(self):
+        result = subprocess.run(
+            [sys.executable, "-m", "temperature", "77", "--reverse"],
+            check=True,
+            capture_output=True,
+            encoding="utf-8",
+        )
+        self.assertEqual(result.stdout.strip(), "25 °C")
